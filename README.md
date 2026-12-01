@@ -74,3 +74,27 @@ Keep state in explicit owners; use typed operations and bounded queues, with det
 
 Suggested layout: `src/` domain and adapters; `tests/` fixtures; `formal/` models; `bench/` workloads; `docs/` evidence. See [Atto specification](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+### Components and ownership
+Priority queue, dependency DAG, job ledger, worker pool. Use typed messages, bounded queues and explicit state owners.
+
+### Algorithm and implementation order
+Validate acyclic dependencies; maintain ready jobs ordered by priority and stable tie-breaker; lease jobs with epochs, retry transient failures and bound outstanding tasks.
+
+### Executable acceptance workload
+Run 100 synthetic jobs with dependencies, fail a worker, expire lease, retry; verify dependency ordering and reject stale completion.
+
+### Formal obligations
+Check dependency safety, at-most-one accepted terminal result and fairness assumptions for starvation. Record assumptions, model bounds and counterexamples; model evidence alone is not guest evidence.
+
+### Benchmark
+Dispatch p99, queue depth, worker utilization and retry overhead. Pin workload, source/compiler SHA, actual runner, allocations and peak memory.
+
+### Delivery gates
+- Implement deterministic Atto reference fixture and negative tests.
+- Execute real guest integration and failure-injection tests with bounded resources.
+- Run formal checks and qualify applicable backends independently; AOT and zero-guest-GC need measured evidence. Host-only and zero-step CI are not executed guest results.
+<!-- /atto-poc-implementation-v2 -->
